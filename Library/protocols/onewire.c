@@ -1,5 +1,5 @@
 #include "onewire.h"
-#define ONEWIRE_INTERNAL_PULLUP   1
+#define ONEWIRE_INTERNAL_PULLUP   0
 
 
 void ONEWIRE_Init(ONEWIRE_PINOUT *my_pinout) {
@@ -84,9 +84,9 @@ uint8_t ONEWIRE_ReadBit(ONEWIRE_PINOUT *my_pinout) {
 }
 
 uint8_t ONEWIRE_ReadByte(ONEWIRE_PINOUT* my_pinout) {
-	uint8_t m_byte;
+	uint8_t m_byte = 0; //Need to Init
 	for (uint8_t i = 0; i < 8; i++) {
-		m_byte |= (ONEWIRE_ReadBit(my_pinout) & 0x01) << i;
+		m_byte |= (ONEWIRE_ReadBit(my_pinout) & 0x01U) << i;
 
 	}
 	return m_byte;

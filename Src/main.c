@@ -37,12 +37,12 @@ int main(void)
 
 
 
-		/*TEST_OneWire_DetectPresence(&my_OneWire);
+		TEST_OneWire_DetectPresence(&my_OneWire);
 		SYSTICK_Delay(1000);
 
 		TEST_DS18B20_Temperature(&my_OneWire);
 		SYSTICK_Delay(1000);
-*/
+
 
 
 	}
