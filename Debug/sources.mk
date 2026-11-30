@@ -27,4 +27,5 @@ Library/protocols \
 Library/stm32 \
 Src \
 Startup \
+Test \
 

@@ -12,6 +12,10 @@ typedef struct {
 	uint8_t pin;
 }ONEWIRE_PINOUT;
 
+
+
+void ONEWIRE_Init(ONEWIRE_PINOUT *my_pinout);
+
 /**
  * @brief Resets the OneWire bus and checks for a connected device.
  * @param void.

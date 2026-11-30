@@ -1,24 +1,30 @@
 #include "ds18b20.h"
 
-float DS18B20_GetTemperature(ONEWIRE_PINOUT* oneWire_pinout){
-	printf("[DS18B20] Getting the temperature... \n\r");
-	uint16_t temperature = 0;
+float DS18B20_GetTemperature(ONEWIRE_PINOUT *oneWire_pinout) {
+	uint8_t lsb = 0;
+	uint8_t msb = 0;
+	int16_t raw = 0;
+
+	if (ONEWIRE_Reset(oneWire_pinout) != 0) {
+		printf("[DS18B20] Pas de capteur\r\n");
+		return -1000.0;
+	}
+	ONEWIRE_WriteByte(oneWire_pinout, 0xCC);
+	ONEWIRE_WriteByte(oneWire_pinout, 0x44);
+
+	SYSTICK_Delay(750);
 
 	ONEWIRE_Reset(oneWire_pinout);
+	ONEWIRE_WriteByte(oneWire_pinout, 0xCC);
+	ONEWIRE_WriteByte(oneWire_pinout, 0xBE);
 
-	ONEWIRE_WriteByte(oneWire_pinout, 0xCC); // Skip ROM
-	ONEWIRE_WriteByte(oneWire_pinout, 0x44); // Convert T
+	lsb = ONEWIRE_ReadByte(oneWire_pinout);
+	msb = ONEWIRE_ReadByte(oneWire_pinout);
 
-	SYSTICK_Delay(10);
+	printf("[DS18B20] lsb = 0x%02X  msb = 0x%02X\r\n", lsb, msb);
 
-	ONEWIRE_WriteByte(oneWire_pinout, 0XCC); // Skip ROM
-	ONEWIRE_WriteByte(oneWire_pinout, 0XBE); // Read Scratchpad
+	raw = (int16_t)((msb << 8) | lsb);
 
-	temperature |= (ONEWIRE_ReadByte(oneWire_pinout) << 8);
-
-	printf("[DS18B20] Finish the temperature acquisition \n\r");
-
-	return (float)temperature/4.0;
-
+	return (float)raw / 16.0;
 
 }
