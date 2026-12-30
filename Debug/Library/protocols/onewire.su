@@ -1,7 +1,0 @@
-../Library/protocols/onewire.c:5:6:ONEWIRE_Init	16	static
-../Library/protocols/onewire.c:27:9:ONEWIRE_Reset	24	static
-../Library/protocols/onewire.c:44:6:ONEWIRE_WriteOne	16	static
-../Library/protocols/onewire.c:52:6:ONEWIRE_WriteZero	16	static
-../Library/protocols/onewire.c:61:6:ONEWIRE_WriteByte	24	static
-../Library/protocols/onewire.c:72:9:ONEWIRE_ReadBit	24	static
-../Library/protocols/onewire.c:86:9:ONEWIRE_ReadByte	24	static

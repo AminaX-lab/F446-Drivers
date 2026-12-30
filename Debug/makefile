@@ -12,9 +12,16 @@ RM := rm -rf
 -include Test/subdir.mk
 -include Startup/subdir.mk
 -include Src/subdir.mk
+-include Port/subdir.mk
 -include Library/stm32/subdir.mk
+-include Library/protocols/spi/subdir.mk
+-include Library/protocols/onewire/subdir.mk
+-include Library/protocols/i2c/subdir.mk
 -include Library/protocols/subdir.mk
+-include Library/components/sx1272/subdir.mk
+-include Library/components/DS18B20/subdir.mk
 -include Library/components/subdir.mk
+-include Inc/subdir.mk
 -include objects.mk
 
 ifneq ($(MAKECMDGOALS),clean)
@@ -63,8 +70,8 @@ all: main-build
 main-build: F446-Drivers.elf secondary-outputs
 
 # Tool invocations
-F446-Drivers.elf F446-Drivers.map: $(OBJS) $(USER_OBJS) C:\Users\Renar\STM32CubeIDE\workspace_2.2.0\F446-Drivers\STM32F446RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "F446-Drivers.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Renar\STM32CubeIDE\workspace_2.2.0\F446-Drivers\STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="F446-Drivers.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+F446-Drivers.elf F446-Drivers.map: $(OBJS) $(USER_OBJS) C:\Users\Renar\STM32CubeIDE\F446-Drivers\STM32F446RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "F446-Drivers.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Renar\STM32CubeIDE\F446-Drivers\STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="F446-Drivers.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

@@ -22,10 +22,17 @@ C_DEPS :=
 
 # Every subdirectory with source files must be described here
 SUBDIRS := \
+Inc \
+Library/components/DS18B20 \
 Library/components \
-Library/protocols \
+Library/components/sx1272 \
+Library/protocols/i2c \
+Library/protocols/onewire \
+Library/protocols/spi \
 Library/stm32 \
+Port \
 Src \
 Startup \
 Test \
+Library/protocols \
 
